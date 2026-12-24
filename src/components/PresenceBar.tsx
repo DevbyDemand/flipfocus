@@ -7,6 +7,8 @@ interface PresenceBarProps {
   activePomodoros: number;
   userName: string | null;
   theme: 'dark' | 'light';
+  canRetry: boolean;
+  onRetry: () => void;
   onToggleTheme: () => void;
   onEnterFullscreen: () => void;
 }
@@ -17,6 +19,8 @@ export function PresenceBar({
   activePomodoros,
   userName,
   theme,
+  canRetry,
+  onRetry,
   onToggleTheme,
   onEnterFullscreen,
 }: PresenceBarProps) {
@@ -31,41 +35,45 @@ export function PresenceBar({
     <header className="topbar">
       <div className="brand">FlipFocus</div>
 
-      <div className="topbar-right">
-        <div className="presence-strip" aria-live="polite">
-          <span className={`status-dot ${dotClass}`} aria-hidden="true" />
-          {status === 'connected' ? (
-            <>
-              <span>
-                <strong>{connected}</strong> online
-              </span>
-              <span className="sep" aria-hidden="true">
-                ·
-              </span>
-              <span>
-                <strong>{activePomodoros}</strong> focusing
-              </span>
-              {userName && (
-                <>
-                  <span className="sep" aria-hidden="true">
-                    ·
-                  </span>
-                  <span className="presence-name" title="Your session name">
-                    {userName}
-                  </span>
-                </>
-              )}
-            </>
-          ) : status === 'connecting' ? (
-            <span>connecting…</span>
-          ) : status === 'full' ? (
-            <span>room full</span>
-          ) : (
-            <span>solo mode</span>
-          )}
-        </div>
+      <div className="topbar-meta" aria-live="polite">
+        <span className={`status-dot ${dotClass}`} aria-hidden="true" />
+        {status === 'connected' ? (
+          <>
+            <span>
+              <strong>{connected}</strong> Online
+            </span>
+            <span className="sep" aria-hidden="true">
+              ·
+            </span>
+            <span>
+              <strong>{activePomodoros}</strong> Focused
+            </span>
+          </>
+        ) : status === 'connecting' ? (
+          <span>Connecting…</span>
+        ) : canRetry ? (
+          <button
+            type="button"
+            className="status-retry"
+            onClick={onRetry}
+            title="Live room unavailable — click to retry"
+          >
+            {status === 'full' ? 'Room full' : 'Solo'}
+          </button>
+        ) : (
+          <span>{status === 'full' ? 'Room full' : 'Solo'}</span>
+        )}
+      </div>
 
-        <span className="topbar-divider" aria-hidden="true" />
+      <div className="topbar-controls">
+        {status === 'connected' && userName && (
+          <>
+            <span className="presence-name" title="Your session name">
+              {userName}
+            </span>
+            <span className="topbar-divider" aria-hidden="true" />
+          </>
+        )}
 
         <div className="topbar-actions">
           <button

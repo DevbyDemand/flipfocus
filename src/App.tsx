@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  AlertCircle,
   Minimize2,
   Pause,
   Play,
@@ -215,9 +214,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handlePrimaryAction, toggleFullscreen, exitFullscreen, isZen]);
 
-  const showNotice =
-    !isZen && (presence.status === 'full' || presence.status === 'unavailable');
-
   return (
     <div
       className={`app-shell${isIdle ? ' is-idle' : ''}${isZen ? ' is-zen' : ''}`}
@@ -240,6 +236,8 @@ export default function App() {
           activePomodoros={presence.activePomodoros}
           userName={presence.userName}
           theme={theme}
+          canRetry={Boolean(import.meta.env.VITE_PRESENCE_WS_URL)}
+          onRetry={presence.retry}
           onToggleTheme={toggleTheme}
           onEnterFullscreen={enterFullscreen}
         />
@@ -453,18 +451,6 @@ export default function App() {
               </div>
             </footer>
       )}
-
-            {showNotice && presence.errorMessage && (
-              <div className="notice-toast chrome-fade" role="status">
-                <AlertCircle size={13} aria-hidden="true" />
-                <span>{presence.errorMessage}</span>
-                {Boolean(import.meta.env.VITE_PRESENCE_WS_URL) && (
-                  <button type="button" className="retry-btn" onClick={presence.retry}>
-                    Retry
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
-          );
+    </div>
+  );
 }

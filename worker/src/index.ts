@@ -138,26 +138,30 @@ export class FocusRoom implements DurableObject {
     this.maxUsers = Number.isFinite(parsed) && parsed > 0 ? parsed : 250;
   }
 
-  private getSnapshot(): {
+  private getSnapshot(exclude?: WebSocket): {
     connected: number;
     activePomodoros: number;
     takenNames: Set<string>;
   } {
     const sockets = this.ctx.getWebSockets();
     const takenNames = new Set<string>();
+    let connected = 0;
     let activePomodoros = 0;
 
     for (const ws of sockets) {
+      if (ws === exclude) continue;
+      if (ws.readyState !== undefined && ws.readyState > WebSocket.OPEN) continue;
+      connected += 1;
       const meta = ws.deserializeAttachment() as SessionAttachment | null;
       if (meta?.name) takenNames.add(meta.name);
       if (meta?.active) activePomodoros += 1;
     }
 
-    return { connected: sockets.length, activePomodoros, takenNames };
+    return { connected, activePomodoros, takenNames };
   }
 
-  private broadcastPresence(): void {
-    const { connected, activePomodoros } = this.getSnapshot();
+  private broadcastPresence(exclude?: WebSocket): void {
+    const { connected, activePomodoros } = this.getSnapshot(exclude);
     const payload = JSON.stringify({
       type: 'presence',
       connected,
@@ -165,6 +169,7 @@ export class FocusRoom implements DurableObject {
     });
 
     for (const ws of this.ctx.getWebSockets()) {
+      if (ws === exclude) continue;
       try {
         ws.send(payload);
       } catch {
@@ -255,11 +260,20 @@ export class FocusRoom implements DurableObject {
     }
   }
 
-  async webSocketClose(): Promise<void> {
-    this.broadcastPresence();
+  async webSocketClose(
+    ws: WebSocket,
+    code: number,
+    reason: string
+  ): Promise<void> {
+    try {
+      ws.close(code, reason);
+    } catch {
+      // Ignore if already closed
+    }
+    this.broadcastPresence(ws);
   }
 
-  async webSocketError(): Promise<void> {
-    this.broadcastPresence();
+  async webSocketError(ws: WebSocket): Promise<void> {
+    this.broadcastPresence(ws);
   }
 }

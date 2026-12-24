@@ -173,7 +173,26 @@ export function usePresence(isPomodoroActive: boolean) {
 
   useEffect(() => {
     connect();
+
+    const handlePageExit = () => {
+      manualCloseRef.current = true;
+      clearReconnect();
+      if (wsRef.current) {
+        try {
+          wsRef.current.close(1000, 'Page exit');
+        } catch {
+          // Ignore close errors
+        }
+        wsRef.current = null;
+      }
+    };
+
+    window.addEventListener('pagehide', handlePageExit);
+    window.addEventListener('beforeunload', handlePageExit);
+
     return () => {
+      window.removeEventListener('pagehide', handlePageExit);
+      window.removeEventListener('beforeunload', handlePageExit);
       manualCloseRef.current = true;
       clearReconnect();
       if (wsRef.current) {
@@ -184,7 +203,7 @@ export function usePresence(isPomodoroActive: boolean) {
         ws.onerror = null;
         ws.onclose = null;
         try {
-          ws.close();
+          ws.close(1000, 'Unmount');
         } catch {
           // Ignore close errors
         }

@@ -132,9 +132,8 @@ body {
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 24px;
+  gap: 14px;
+  min-height: 28px;
 }
 
 .brand {
@@ -152,10 +151,55 @@ body {
   user-select: none;
 }
 
-.topbar-right {
+.topbar-meta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  opacity: 0.72;
+  letter-spacing: 0.02em;
+}
+
+.topbar-meta strong {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.topbar-meta .sep {
+  opacity: 0.45;
+}
+
+.status-retry {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.status-retry:hover {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.topbar-controls {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  font-size: 0.78rem;
+}
+
+.presence-name {
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .topbar-divider {
@@ -873,73 +917,170 @@ body {
   .footer {
     grid-template-columns: 1fr;
     justify-items: center;
+    gap: 6px;
+    padding-top: 8px;
+  }
+
+  .cat-anchor {
+    right: 0;
+    transform: none;
+    margin-bottom: -16px;
+  }
+
+  .cat-mascot {
+    width: 112px;
+    height: 80px;
+  }
+
+  .footer-left,
+  .footer-right {
+    justify-self: center;
+    min-height: 0;
+  }
+
+  .footer-hint {
+    display: none;
+  }
+
+  .colophon {
+    gap: 4px;
+  }
+
+  .colophon-note {
+    font-size: 0.65rem;
+    line-height: 1.4;
+  }
+
+  .colophon-sign {
+    font-size: 0.64rem;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'brand controls'
+      'meta meta';
+    align-items: center;
+    row-gap: 4px;
+    column-gap: 12px;
+  }
+
+  .brand {
+    grid-area: brand;
+    justify-self: start;
+  }
+
+  .topbar-controls {
+    grid-area: controls;
+    justify-self: end;
     gap: 8px;
+    font-size: 0.74rem;
   }
 
-    .cat-anchor {
-      right: 50%;
-      transform: translateX(50%);
-      margin-bottom: -14px;
-    }
-
-    .cat-mascot {
-      width: 112px;
-      height: 80px;
-    }
-
-    .footer-left,
-    .footer-right {
-      justify-self: center;
-      min-height: 0;
-    }
-
-    .footer-hint {
-      display: none;
-    }
-
-    .colophon-note {
-      font-size: 0.68rem;
-    }
+  .topbar-meta {
+    grid-area: meta;
+    margin-left: 0;
+    justify-self: end;
+    font-size: 0.64rem;
+    gap: 5px;
+    white-space: nowrap;
   }
 
-  @media (max-width: 560px) {
-    .topbar {
-      justify-content: center;
-      flex-wrap: wrap;
-      row-gap: 8px;
+  .topbar-divider {
+    height: 12px;
+  }
+
+  .topbar-actions {
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .topbar-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .flip-clock {
+    gap: 5px;
+    max-width: 100%;
+  }
+
+
+    .flip-pair {
+      gap: 3px;
     }
 
-    .topbar-right {
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .topbar-divider {
-      display: none;
-    }
-
-    .flip-clock {
-      gap: 6px;
-    }
 
     .flip-unit {
-      --card-w: clamp(42px, 12.6vw, 64px);
-      --card-h: clamp(64px, 19vw, 96px);
-      --card-fs: clamp(2.4rem, 10.8vw, 3.8rem);
+      --card-w: clamp(38px, 12.2vw, 56px);
+      --card-h: clamp(58px, 18.4vw, 84px);
+      --card-fs: clamp(2.1rem, 9.6vw, 3.4rem);
+      --card-radius: 9px;
     }
 
     .flip-colon {
-      font-size: clamp(1.9rem, 7vw, 2.8rem);
+      font-size: clamp(1.5rem, 6.2vw, 2.3rem);
     }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
 
-    .flip-card.flip-top,
-    .flip-card.flip-bottom,
-    .flip-colon.calm-pulse,
-    .status-dot.connecting {
-      animation: none;
+    .app-shell.is-zen .stage {
+      padding: 0 12px;
     }
-  }
+
+
+    .app-shell.is-zen .flip-clock {
+      gap: 5px;
+    }
+
+
+    .app-shell.is-zen .flip-pair {
+      gap: 3px;
+    }
+
+      .app-shell.is-zen .flip-unit {
+        --card-w: clamp(38px, 12.2vw, 56px);
+        --card-h: clamp(58px, 18.4vw, 84px);
+        --card-fs: clamp(2.1rem, 9.6vw, 3.4rem);
+        --card-radius: 9px;
+      }
+
+
+      .app-shell.is-zen .flip-colon {
+        font-size: clamp(1.5rem, 6.2vw, 2.3rem);
+      }
+
+      .footer {
+        padding-top: 8px;
+      }
+
+      .colophon-note {
+        font-size: 0.62rem;
+      }
+
+      .colophon-sign {
+        font-size: 0.62rem;
+      }
+
+      .cat-mascot {
+        width: 104px;
+        height: 74px;
+      }
+
+      .cat-anchor {
+        margin-bottom: -14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .flip-card.flip-top,
+      .flip-card.flip-bottom,
+      .flip-colon.calm-pulse,
+      .status-dot.connecting {
+        animation: none;
+      }
+    }
