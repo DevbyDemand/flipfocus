@@ -1,0 +1,19 @@
+name = "flipfocus-presence"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Maximum simultaneous connected users in the global focus room.
+# When full, new clients receive a 503 / room_full response so the UI shows "Try again later".
+MAX_USERS = "250"
+# Comma-separated allowed origins (empty allows all during initial testing).
+ALLOWED_ORIGINS = ""
+
+[[durable_objects.bindings]]
+name = "FOCUS_ROOM"
+class_name = "FocusRoom"
+
+# SQLite-backed Durable Object migration (compatible with Cloudflare Workers Free plan)
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["FocusRoom"]
