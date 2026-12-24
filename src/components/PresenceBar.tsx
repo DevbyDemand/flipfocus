@@ -22,10 +22,7 @@ export function PresenceBar({
 
   return (
     <header className="topbar">
-      <div className="brand">
-        <span className="brand-dot" aria-hidden="true" />
-        <span>FlipFocus</span>
-      </div>
+      <div className="brand">FlipFocus</div>
 
       <div className="presence-strip" aria-live="polite">
         <span className={`status-dot ${dotClass}`} aria-hidden="true" />

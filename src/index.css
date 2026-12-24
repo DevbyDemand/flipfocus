@@ -91,22 +91,18 @@ body {
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 500;
-  font-size: 0.82rem;
-  letter-spacing: 0.02em;
-  color: var(--text-dim);
-}
-
-.brand-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--accent);
-  opacity: 0.85;
-  transition: background 0.6s ease;
+  font-family: 'Playfair Display', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+  letter-spacing: 0.015em;
+  line-height: 1;
+  color: var(--text);
+  background: linear-gradient(180deg, #faf8f3 0%, #c9c3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  user-select: none;
 }
 
 .presence-strip {
@@ -350,12 +346,52 @@ body {
   pointer-events: none;
 }
 
+/* ---------- Subtle Clock Date Line ---------- */
+.clock-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 74px;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  user-select: none;
+}
+
+.clock-weekday {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+.clock-daymonth {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-year {
+  color: var(--accent);
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.date-sep {
+  opacity: 0.35;
+}
+
 /* ---------- Minimal Control Dock ---------- */
 .controls {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
+  min-height: 74px;
 }
 
 .controls-primary {
@@ -536,7 +572,7 @@ body {
   gap: 6px;
   padding-top: 12px;
   width: 100%;
-  max-width: 560px;
+  max-width: min(94vw, 960px);
   border-top: 1px solid rgba(255, 255, 255, 0.045);
   text-align: center;
 }

@@ -185,79 +185,85 @@ export default function App() {
           isRunning={pomodoro.isRunning}
         />
 
-        <div className="controls chrome-fade">
-          <div className="controls-primary">
-            <button
-              type="button"
-              className="btn-start"
-              onClick={handlePrimaryAction}
-              aria-label={pomodoro.isRunning ? 'Pause timer' : 'Start timer'}
-            >
-              {pomodoro.isRunning ? (
-                <>
-                  <Pause size={16} />
-                  <span>Pause</span>
-                </>
-              ) : (
-                <>
-                  <Play size={16} />
-                  <span>
-                    {mode === 'pomodoro'
-                      ? pomodoro.phase === 'focus'
-                        ? 'Focus'
-                        : 'Break'
-                      : 'Start'}
-                  </span>
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              className="btn-icon"
-              aria-label="Reset Pomodoro"
-              title="Reset"
-              onClick={pomodoro.reset}
-            >
-              <RotateCcw size={16} />
-            </button>
-
-            <div
-              className="audio-control"
-              onMouseEnter={() => setShowVolume(true)}
-              onMouseLeave={() => setShowVolume(false)}
-            >
+        {mode === 'clock' ? (
+          <div className="clock-date" aria-label={`${clock.weekday}, ${clock.dayMonth} ${clock.year}`}>
+            <span className="clock-weekday">{clock.weekday}</span>
+            <span className="date-sep" aria-hidden="true">
+              ·
+            </span>
+            <span className="clock-daymonth">{clock.dayMonth}</span>
+            <span className="date-sep" aria-hidden="true">
+              ·
+            </span>
+            <span className="clock-year">{clock.year}</span>
+          </div>
+        ) : (
+          <div className="controls chrome-fade">
+            <div className="controls-primary">
               <button
                 type="button"
-                className={`btn-icon${pomodoro.isRunning && !muted ? ' active' : ''}`}
-                aria-label={muted ? 'Unmute ambient sound' : 'Mute ambient sound'}
-                title={muted ? 'Unmute' : 'Mute'}
-                onClick={() => setMuted((prev) => !prev)}
-                onFocus={() => setShowVolume(true)}
+                className="btn-start"
+                onClick={handlePrimaryAction}
+                aria-label={pomodoro.isRunning ? 'Pause timer' : 'Start timer'}
               >
-                {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+                {pomodoro.isRunning ? (
+                  <>
+                    <Pause size={16} />
+                    <span>Pause</span>
+                  </>
+                ) : (
+                  <>
+                    <Play size={16} />
+                    <span>{pomodoro.phase === 'focus' ? 'Focus' : 'Break'}</span>
+                  </>
+                )}
               </button>
 
-              <div className={`volume-reveal${showVolume ? ' open' : ''}`}>
-                <input
-                  type="range"
-                  min={0}
-                  max={1}
-                  step={0.05}
-                  value={muted ? 0 : volume}
-                  aria-label="Ambient sound volume"
-                  className="volume-slider"
-                  onChange={(e) => {
-                    const val = Number(e.target.value);
-                    setVolume(val);
-                    if (val > 0 && muted) setMuted(false);
-                  }}
-                />
+              <button
+                type="button"
+                className="btn-icon"
+                aria-label="Reset Pomodoro"
+                title="Reset"
+                onClick={pomodoro.reset}
+              >
+                <RotateCcw size={16} />
+              </button>
+
+              <div
+                className="audio-control"
+                onMouseEnter={() => setShowVolume(true)}
+                onMouseLeave={() => setShowVolume(false)}
+              >
+                <button
+                  type="button"
+                  className={`btn-icon${pomodoro.isRunning && !muted ? ' active' : ''}`}
+                  aria-label={muted ? 'Unmute ambient sound' : 'Mute ambient sound'}
+                  title={muted ? 'Unmute' : 'Mute'}
+                  onClick={() => setMuted((prev) => !prev)}
+                  onFocus={() => setShowVolume(true)}
+                >
+                  {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+                </button>
+
+                <div className={`volume-reveal${showVolume ? ' open' : ''}`}>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={muted ? 0 : volume}
+                    aria-label="Ambient sound volume"
+                    className="volume-slider"
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      setVolume(val);
+                      if (val > 0 && muted) setMuted(false);
+                    }}
+                  />
+                </div>
               </div>
             </div>
-          </div>
 
-          {mode === 'pomodoro' && (
             <div className="preset-row" aria-label="Pomodoro presets">
               <button
                 type="button"
@@ -288,8 +294,8 @@ export default function App() {
                 {pomodoro.phase === 'focus' ? 'take break' : 'back to focus'}
               </button>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </main>
 
       <footer className="footer chrome-fade">
@@ -304,7 +310,7 @@ export default function App() {
 
         <div className="colophon">
           <p className="colophon-note">
-            Born Dec 24 out of curiosity — discovered Cloudflare full-stack deployment and had to ship something with it.
+            Built on 24 Dec, 2026 — discovered Cloudflare full-stack deployment and had to ship something with it.
           </p>
           <div className="colophon-sign">
             <span>Crafted by Aman with ❤️ from India</span>

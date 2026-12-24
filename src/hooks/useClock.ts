@@ -4,14 +4,23 @@ export interface ClockTime {
   hours: string;
   minutes: string;
   seconds: string;
+  weekday: string;
+  dayMonth: string;
+  year: string;
 }
 
 function formatNow(): ClockTime {
   const now = new Date();
+  const weekday = now.toLocaleDateString('en-US', { weekday: 'long' });
+  const day = now.getDate();
+  const month = now.toLocaleDateString('en-US', { month: 'short' });
   return {
     hours: String(now.getHours()).padStart(2, '0'),
     minutes: String(now.getMinutes()).padStart(2, '0'),
     seconds: String(now.getSeconds()).padStart(2, '0'),
+    weekday,
+    dayMonth: `${day} ${month}`,
+    year: String(now.getFullYear()),
   };
 }
 
