@@ -8,6 +8,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import { CatMascot } from './components/CatMascot';
 import { FlipClock } from './components/FlipClock';
 import { PresenceBar } from './components/PresenceBar';
 import { useClock } from './hooks/useClock';
@@ -405,44 +406,48 @@ export default function App() {
 
       {!isZen && (
         <footer className="footer chrome-fade">
-          <div className="footer-meta">
-            <span className="footer-sessions">
-              {pomodoro.completedSessions > 0
-                ? `${pomodoro.completedSessions} session${pomodoro.completedSessions === 1 ? '' : 's'}`
-                : ''}
-            </span>
-            <span className="footer-hint">Space · M · C · F</span>
-          </div>
-
-          <div className="colophon">
-            <p className="colophon-note">
-              Built on 24 Dec, 2026 — discovered Cloudflare full-stack deployment
-              and had to ship something with it.
-            </p>
-            <div className="colophon-sign">
-              <span>Crafted by Aman with ❤️ from India</span>
-              <span className="sep" aria-hidden="true">
-                ·
-              </span>
-              <a
-                href="https://github.com/devbydemand"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub
-              </a>
-              <span className="sep" aria-hidden="true">
-                ·
-              </span>
-              <a
-                href="https://linkedin.com/in/imkraman"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn
-              </a>
+            <div className="footer-left">
+              <CatMascot theme={theme} />
+              <span className="footer-hint">Space · M · C · F</span>
             </div>
-          </div>
+
+            <div className="colophon">
+              <p className="colophon-note">
+                Built on 24 Dec, 2026 — discovered Cloudflare full-stack deployment
+                and had to ship something with it.
+              </p>
+              <div className="colophon-sign">
+                <span>Crafted by Aman with ❤️ from India</span>
+                <span className="sep" aria-hidden="true">
+                  ·
+                </span>
+                <a
+                  href="https://github.com/devbydemand"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
+                </a>
+                <span className="sep" aria-hidden="true">
+                  ·
+                </span>
+                <a
+                  href="https://linkedin.com/in/imkraman"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+
+            <div className="footer-right">
+              <span className="footer-sessions">
+                {pomodoro.completedSessions > 0
+                  ? `${pomodoro.completedSessions} session${pomodoro.completedSessions === 1 ? '' : 's'}`
+                  : ''}
+              </span>
+            </div>
         </footer>
       )}
 

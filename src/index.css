@@ -107,8 +107,7 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: max(22px, env(safe-area-inset-top)) clamp(20px, 4.5vw, 48px)
-    max(22px, env(safe-area-inset-bottom));
+  padding: max(22px, env(safe-area-inset-top)) clamp(20px, 4.5vw, 48px) max(22px, env(safe-area-inset-bottom));
   position: relative;
 }
 
@@ -681,209 +680,250 @@ body {
 
 /* ---------- Quiet Footer & Maker Colophon ---------- */
 .footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding-top: 8px;
-  color: var(--text-dim);
-}
-
-.footer-meta {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 16px;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  opacity: 0.65;
-}
-
-.footer-hint {
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.64rem;
-}
-
-.colophon {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding-top: 12px;
-  width: 100%;
-  max-width: min(94vw, 960px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 16px;
+  padding-top: 14px;
   border-top: 1px solid var(--hairline);
-  text-align: center;
-}
-
-.colophon-note {
-  margin: 0;
-  font-size: 0.72rem;
-  line-height: 1.5;
-  letter-spacing: 0.015em;
   color: var(--text-dim);
-  opacity: 0.78;
 }
 
-.colophon-sign {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  opacity: 0.75;
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-self: start;
+  gap: 4px;
 }
 
-.colophon-sign .sep {
-  opacity: 0.4;
-}
-
-.colophon-sign a {
-  color: var(--text-muted);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.colophon-sign a:hover {
-  color: var(--text);
-  border-bottom-color: var(--text-muted);
-}
-
-/* ---------- Unobtrusive Floating Notice Toast ---------- */
-.notice-toast {
-  position: fixed;
-  left: 50%;
-  bottom: max(20px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  max-width: min(92vw, 480px);
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: var(--toast-bg);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-  color: var(--text-muted);
-  font-size: 0.76rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  z-index: 20;
-}
-
-.retry-btn {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  font-size: 0.76rem;
-  font-weight: 500;
-  cursor: pointer;
-  padding: 0 2px;
-  white-space: nowrap;
-}
-
-.retry-btn:hover {
-  text-decoration: underline;
-}
-
-@keyframes foldTop {
-  0% {
-    transform: rotateX(0deg);
-    filter: brightness(1);
-  }
-  100% {
-    transform: rotateX(-90deg);
-    filter: brightness(0.62);
-  }
-}
-
-@keyframes unfoldBottom {
-  0% {
-    transform: rotateX(90deg);
-    filter: brightness(0.68);
-  }
-  100% {
-    transform: rotateX(0deg);
-    filter: brightness(1);
-  }
-}
-
-@keyframes colonBreathe {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.2;
-  }
-}
-
-@keyframes calmPulse {
-  0%,
-  100% {
-    opacity: 0.9;
-  }
-  50% {
-    opacity: 0.3;
-  }
-}
-
-@media (max-width: 560px) {
-  .topbar {
-    justify-content: center;
-    flex-wrap: wrap;
-    row-gap: 8px;
+  .cat-mascot {
+    width: 68px;
+    height: 48px;
+    pointer-events: none;
+    opacity: 0.92;
+    transition: opacity 0.35s ease;
   }
 
-  .topbar-right {
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
+  .cat-mascot svg {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
-  .topbar-divider {
-    display: none;
-  }
-
-  .flip-clock {
-    gap: 6px;
-  }
-
-  .flip-unit {
-    --card-w: clamp(42px, 12.6vw, 64px);
-    --card-h: clamp(64px, 19vw, 96px);
-    --card-fs: clamp(2.4rem, 10.8vw, 3.8rem);
-  }
-
-  .flip-colon {
-    font-size: clamp(1.9rem, 7vw, 2.8rem);
-  }
-
-  .footer-meta {
-    justify-content: center;
+  .footer-right {
+    display: flex;
+    align-items: flex-end;
+    justify-self: end;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+    min-height: 16px;
   }
 
   .footer-hint {
-    display: none;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.64rem;
+    opacity: 0.65;
+    white-space: nowrap;
+  }
+
+  .colophon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: center;
+    gap: 5px;
+    text-align: center;
   }
 
   .colophon-note {
-    font-size: 0.68rem;
+    margin: 0;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    letter-spacing: 0.015em;
+    color: var(--text-dim);
+    opacity: 0.78;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .flip-card.flip-top,
-  .flip-card.flip-bottom,
-  .flip-colon.calm-pulse,
-  .status-dot.connecting {
-    animation: none;
+  .colophon-sign {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    opacity: 0.75;
   }
-}
+
+  .colophon-sign .sep {
+    opacity: 0.4;
+  }
+
+  .colophon-sign a {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .colophon-sign a:hover {
+    color: var(--text);
+    border-bottom-color: var(--text-muted);
+  }
+
+  /* ---------- Unobtrusive Floating Notice Toast ---------- */
+  .notice-toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    max-width: min(92vw, 480px);
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--toast-bg);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    z-index: 20;
+  }
+
+  .retry-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-size: 0.76rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0 2px;
+    white-space: nowrap;
+  }
+
+  .retry-btn:hover {
+    text-decoration: underline;
+  }
+
+  @keyframes foldTop {
+    0% {
+      transform: rotateX(0deg);
+      filter: brightness(1);
+    }
+
+    100% {
+      transform: rotateX(-90deg);
+      filter: brightness(0.62);
+    }
+  }
+
+  @keyframes unfoldBottom {
+    0% {
+      transform: rotateX(90deg);
+      filter: brightness(0.68);
+    }
+
+    100% {
+      transform: rotateX(0deg);
+      filter: brightness(1);
+    }
+  }
+
+  @keyframes colonBreathe {
+
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes calmPulse {
+
+    0%,
+    100% {
+      opacity: 0.9;
+    }
+
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .footer {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 10px;
+    }
+
+    .footer-left {
+      align-items: center;
+      justify-self: center;
+    }
+
+    .footer-right {
+      justify-self: center;
+      min-height: 0;
+    }
+
+    .footer-hint {
+      display: none;
+    }
+
+    .colophon-note {
+      font-size: 0.68rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .topbar {
+      justify-content: center;
+      flex-wrap: wrap;
+      row-gap: 8px;
+    }
+
+    .topbar-right {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topbar-divider {
+      display: none;
+    }
+
+    .flip-clock {
+      gap: 6px;
+    }
+
+    .flip-unit {
+      --card-w: clamp(42px, 12.6vw, 64px);
+      --card-h: clamp(64px, 19vw, 96px);
+      --card-fs: clamp(2.4rem, 10.8vw, 3.8rem);
+    }
+
+    .flip-colon {
+      font-size: clamp(1.9rem, 7vw, 2.8rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .flip-card.flip-top,
+    .flip-card.flip-bottom,
+    .flip-colon.calm-pulse,
+    .status-dot.connecting {
+      animation: none;
+    }
+  }
