@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  CloudRain,
   Minimize2,
   Pause,
   Play,
@@ -19,6 +20,15 @@ type DisplayMode = 'clock' | 'pomodoro';
 type ThemeMode = 'dark' | 'light';
 
 const THEME_STORAGE_KEY = 'flipfocus-theme';
+const RAIN_STORAGE_KEY = 'flipfocus-rain';
+
+function getInitialRain(): boolean {
+  try {
+    return window.localStorage.getItem(RAIN_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
 function getInitialTheme(): ThemeMode {
   try {
@@ -35,6 +45,7 @@ export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [isZen, setIsZen] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [rainEnabled, setRainEnabled] = useState<boolean>(getInitialRain);
   const [volume, setVolume] = useState(0.45);
   const [showVolume, setShowVolume] = useState(false);
   const [isIdle, setIsIdle] = useState(false);
@@ -135,6 +146,15 @@ export default function App() {
   useEffect(() => {
     ambientAudio.setVolume(volume);
   }, [volume]);
+
+  useEffect(() => {
+    ambientAudio.setRainEnabled(rainEnabled);
+    try {
+      window.localStorage.setItem(RAIN_STORAGE_KEY, rainEnabled ? '1' : '0');
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [rainEnabled]);
 
   // Auto-dim chrome after brief inactivity while focusing or in zen mode
   useEffect(() => {
@@ -329,6 +349,17 @@ export default function App() {
                   onClick={pomodoro.reset}
                 >
                   <RotateCcw size={16} />
+                </button>
+
+                <button
+                  type="button"
+                  className={`btn-icon${rainEnabled ? ' active' : ''}`}
+                  aria-label={rainEnabled ? 'Disable soft rain' : 'Enable soft rain'}
+                  aria-pressed={rainEnabled}
+                  title={rainEnabled ? 'Rain on' : 'Add soft rain'}
+                  onClick={() => setRainEnabled((prev) => !prev)}
+                >
+                  <CloudRain size={16} />
                 </button>
 
                 <div
