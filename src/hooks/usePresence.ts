@@ -11,11 +11,40 @@ interface ServerMessage {
   name?: string;
   connected?: number;
   activePomodoros?: number;
+  visits?: number;
   code?: string;
   message?: string;
 }
 
 const WS_URL = (import.meta.env.VITE_PRESENCE_WS_URL as string | undefined)?.trim();
+const VISIT_STORAGE_KEY = 'flipfocus-visited';
+
+function buildSocketUrl(baseUrl: string, countVisit: boolean): string {
+  if (!countVisit) return baseUrl;
+  try {
+    const parsed = new URL(baseUrl);
+    parsed.searchParams.set('visit', '1');
+    return parsed.toString();
+  } catch {
+    return `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}visit=1`;
+  }
+}
+
+function isVisitRecorded(): boolean {
+  try {
+    return window.sessionStorage.getItem(VISIT_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markVisitRecorded(): void {
+  try {
+    window.sessionStorage.setItem(VISIT_STORAGE_KEY, '1');
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 /**
  * Connects to the Cloudflare Worker + Durable Object WebSocket presence room.
@@ -28,6 +57,7 @@ export function usePresence(isPomodoroActive: boolean) {
   );
   const [connected, setConnected] = useState(0);
   const [activePomodoros, setActivePomodoros] = useState(0);
+  const [visits, setVisits] = useState<number | null>(null);
   const [userName, setUserName] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(() =>
     WS_URL
@@ -42,6 +72,7 @@ export function usePresence(isPomodoroActive: boolean) {
   const reconnectTimerRef = useRef<number | null>(null);
   const attemptRef = useRef(0);
   const manualCloseRef = useRef(false);
+  const visitClaimedRef = useRef(false);
 
   const clearReconnect = () => {
     if (reconnectTimerRef.current !== null) {
@@ -79,10 +110,16 @@ export function usePresence(isPomodoroActive: boolean) {
     setStatus('connecting');
     setErrorMessage(null);
 
+    const countVisit = !isVisitRecorded() && !visitClaimedRef.current;
+    if (countVisit) {
+      visitClaimedRef.current = true;
+    }
+
     let ws: WebSocket;
     try {
-      ws = new WebSocket(WS_URL);
+      ws = new WebSocket(buildSocketUrl(WS_URL, countVisit));
     } catch {
+      if (countVisit) visitClaimedRef.current = false;
       setStatus('unavailable');
       setErrorMessage('Could not join live room right now. Please try again later.');
       return;
@@ -106,6 +143,7 @@ export function usePresence(isPomodoroActive: boolean) {
         const msg = JSON.parse(String(event.data)) as ServerMessage;
         if (msg.type === 'welcome') {
           attemptRef.current = 0;
+          markVisitRecorded();
           setStatus('connected');
           setErrorMessage(null);
           if (msg.name) setUserName(msg.name);
@@ -113,11 +151,13 @@ export function usePresence(isPomodoroActive: boolean) {
           if (typeof msg.activePomodoros === 'number') {
             setActivePomodoros(msg.activePomodoros);
           }
+          if (typeof msg.visits === 'number') setVisits(msg.visits);
         } else if (msg.type === 'presence') {
           if (typeof msg.connected === 'number') setConnected(msg.connected);
           if (typeof msg.activePomodoros === 'number') {
             setActivePomodoros(msg.activePomodoros);
           }
+          if (typeof msg.visits === 'number') setVisits(msg.visits);
         } else if (msg.type === 'error') {
           if (msg.code === 'room_full') {
             manualCloseRef.current = true;
@@ -147,6 +187,10 @@ export function usePresence(isPomodoroActive: boolean) {
       wsRef.current = null;
 
       if (manualCloseRef.current) return;
+
+      if (!isVisitRecorded()) {
+        visitClaimedRef.current = false;
+      }
 
       // Custom close code 4001 = room full
       if (event.code === 4001) {
@@ -228,6 +272,7 @@ export function usePresence(isPomodoroActive: boolean) {
     status,
     connected,
     activePomodoros,
+    visits,
     userName,
     errorMessage,
     retry,

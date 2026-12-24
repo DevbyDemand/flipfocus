@@ -758,13 +758,25 @@ body {
 }
 
 .footer-left {
-  display: flex;
-  align-items: flex-end;
+  display: inline-flex;
+  align-items: center;
   justify-self: start;
-  font-size: 0.7rem;
+  gap: 6px;
+  font-size: 0.66rem;
   letter-spacing: 0.06em;
-  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.62;
   min-height: 16px;
+  white-space: nowrap;
+}
+
+.footer-left .sep {
+  opacity: 0.45;
+}
+
+.footer-visits strong {
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 .footer-right {

@@ -409,11 +409,25 @@ export default function App() {
           </div>
 
           <div className="footer-left">
-            <span className="footer-sessions">
-              {pomodoro.completedSessions > 0
-                ? `${pomodoro.completedSessions} session${pomodoro.completedSessions === 1 ? '' : 's'}`
-                : ''}
-            </span>
+            {presence.visits !== null && presence.visits > 0 && (
+              <span className="footer-visits" title="Lifetime visitors">
+                🐾 Lifetime visitors :{' '}
+                <strong>{presence.visits.toLocaleString()}</strong>
+              </span>
+            )}
+            {presence.visits !== null &&
+              presence.visits > 0 &&
+              pomodoro.completedSessions > 0 && (
+                <span className="sep" aria-hidden="true">
+                  ·
+                </span>
+              )}
+            {pomodoro.completedSessions > 0 && (
+              <span className="footer-sessions">
+                {pomodoro.completedSessions}{' '}
+                {pomodoro.completedSessions === 1 ? 'session' : 'sessions'}
+              </span>
+            )}
           </div>
 
               <div className="colophon">

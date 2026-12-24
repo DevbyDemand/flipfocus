@@ -160,12 +160,23 @@ export class FocusRoom implements DurableObject {
     return { connected, activePomodoros, takenNames };
   }
 
-  private broadcastPresence(exclude?: WebSocket): void {
+  private async getVisits(): Promise<number> {
+    return (await this.ctx.storage.get<number>('visits')) ?? 0;
+  }
+
+  private async incrementVisits(): Promise<number> {
+    const next = (await this.getVisits()) + 1;
+    await this.ctx.storage.put('visits', next);
+    return next;
+  }
+
+  private broadcastPresence(exclude?: WebSocket, visits?: number): void {
     const { connected, activePomodoros } = this.getSnapshot(exclude);
     const payload = JSON.stringify({
       type: 'presence',
       connected,
       activePomodoros,
+      ...(typeof visits === 'number' ? { visits } : {}),
     });
 
     for (const ws of this.ctx.getWebSockets()) {
@@ -183,9 +194,11 @@ export class FocusRoom implements DurableObject {
 
     if (url.pathname === '/stats') {
       const { connected, activePomodoros } = this.getSnapshot();
+      const visits = await this.getVisits();
       return Response.json({
         connected,
         activePomodoros,
+        visits,
         maxUsers: this.maxUsers,
       });
     }
@@ -212,6 +225,11 @@ export class FocusRoom implements DurableObject {
       return new Response(null, { status: 101, webSocket: client });
     }
 
+    const isNewVisit = url.searchParams.get('visit') === '1';
+    const visits = isNewVisit
+      ? await this.incrementVisits()
+      : await this.getVisits();
+
     const uniqueName = generateUniqueName(takenNames);
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
@@ -229,10 +247,11 @@ export class FocusRoom implements DurableObject {
         name: uniqueName,
         connected: connected + 1,
         activePomodoros,
+        visits,
       })
     );
 
-    this.broadcastPresence();
+    this.broadcastPresence(undefined, isNewVisit ? visits : undefined);
 
     return new Response(null, { status: 101, webSocket: client });
   }
