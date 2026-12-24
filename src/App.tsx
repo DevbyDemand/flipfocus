@@ -409,24 +409,35 @@ export default function App() {
           </div>
 
           <div className="footer-left">
-            {presence.visits !== null && presence.visits > 0 && (
-              <span className="footer-visits" title="Lifetime visitors">
-                🐾 Lifetime visitors :{' '}
-                <strong>{presence.visits.toLocaleString()}</strong>
-              </span>
-            )}
-            {presence.visits !== null &&
-              presence.visits > 0 &&
-              pomodoro.completedSessions > 0 && (
+            <span
+              className="footer-visits"
+              title={
+                presence.visits !== null
+                  ? 'Lifetime visitors'
+                  : presence.status === 'connecting'
+                    ? 'Connecting to live counter…'
+                    : 'Offline — live count unavailable'
+              }
+            >
+              🐾 Lifetime visitors :{' '}
+              <strong>
+                {presence.visits !== null
+                  ? presence.visits.toLocaleString()
+                  : presence.status === 'connecting'
+                    ? '…'
+                    : 'Offline'}
+              </strong>
+            </span>
+            {pomodoro.completedSessions > 0 && (
+              <>
                 <span className="sep" aria-hidden="true">
                   ·
                 </span>
-              )}
-            {pomodoro.completedSessions > 0 && (
-              <span className="footer-sessions">
-                {pomodoro.completedSessions}{' '}
-                {pomodoro.completedSessions === 1 ? 'session' : 'sessions'}
-              </span>
+                <span className="footer-sessions">
+                  {pomodoro.completedSessions}{' '}
+                  {pomodoro.completedSessions === 1 ? 'session' : 'sessions'}
+                </span>
+              </>
             )}
           </div>
 
