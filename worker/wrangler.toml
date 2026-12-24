@@ -7,7 +7,7 @@ compatibility_date = "2025-01-01"
 # When full, new clients receive a 503 / room_full response so the UI shows "Try again later".
 MAX_USERS = "250"
 # Comma-separated allowed origins (empty allows all during initial testing).
-ALLOWED_ORIGINS = ""
+ALLOWED_ORIGINS = "https://flipfocus.devbydemand.workers.dev"
 
 [[durable_objects.bindings]]
 name = "FOCUS_ROOM"
